@@ -8,10 +8,10 @@
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'self'; 
     script-src 'self' 'nonce-dayawanThemeSecureToken'; 
-    style-src 'self' 'unsafe-inline' https://googleapis.com; 
-    font-src 'self' https://gstatic.com; 
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
+    font-src 'self' https://fonts.gstatic.com; 
     img-src 'self' data: https:; 
-    connect-src 'self' https://supabase.co;
+    connect-src 'self' https://*.supabase.co wss://*.supabase.co https://formspree.io;
     object-src 'none';
   " />
 
@@ -26,9 +26,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   
   <!-- Google Fonts Connections -->
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   
   <!-- Theme Toggle Script (Secured via Nonce Token) -->
   <script nonce="dayawanThemeSecureToken">
@@ -47,5 +47,6 @@
 </head>
 <body>
   <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
