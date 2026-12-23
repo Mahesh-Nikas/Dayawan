@@ -40,13 +40,13 @@ export function Services({ limit, showHeader = true }) {
   const { services } = useServiceCatalog();
 
   return (
-    <section className="py-5 bg-white" id="services">
+    <section className="py-5 " id="services">
       <div className="container py-lg-4">
         {showHeader && (
-          <div className="text-center mx-auto mb-5" style={{ maxWidth: "680px" }}>
+          <div className="text-center mx-auto mb-5" style={{ maxWidth: "400px" }}>
             <div className="section-kicker mb-2">{t("nav_services")}</div>
-            <h2 className="section-title fw-bold mb-3">{t("services_title")}</h2>
-            <p className="text-secondary">{t("services_sub")}</p>
+            <h2 className="section-title fw-bold mb-3 text-bg-light rounded-4 p-2">{t("services_title")}</h2>
+            <p className="text-primary ">{t("services_sub")}</p>
           </div>
         )}
 

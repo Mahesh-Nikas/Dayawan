@@ -60,20 +60,26 @@ export function Contact({ withHeading = true }) {
             if (endpoint) {
                 const controller = new AbortController();
                 const timer = window.setTimeout(() => controller.abort(), FORMSPREE_TIMEOUT_MS);
-                const response = await fetch(endpoint, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        Accept: "application/json",
-                    },
-                    body: JSON.stringify(parsed.data),
-                    signal: controller.signal,
-                });
-                window.clearTimeout(timer);
+                let response;
+                try {
+                    response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Accept: "application/json",
+                        },
+                        body: JSON.stringify(parsed.data),
+                        signal: controller.signal,
+                    });
+                }
+                finally {
+                    window.clearTimeout(timer);
+                }
                 if (!response.ok) {
                     const payload = await response.json().catch(() => null);
                     const errorMessage = payload?.errors?.[0]?.message || "Request saved, but notification delivery failed.";
                     toast.error(errorMessage);
+                    return;
                 }
             }
             toast.success(t("form_success"));

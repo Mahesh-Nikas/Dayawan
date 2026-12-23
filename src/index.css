@@ -122,7 +122,7 @@ a {
   height: 44px;
   place-items: center;
   border-radius: 14px;
-  color: white;
+  color: black;
   background: linear-gradient(135deg, #175cd3, #4f89e8);
   box-shadow: 0 8px 18px rgba(23, 92, 211, 0.22);
 }
@@ -492,6 +492,17 @@ a {
 
 .dark {
   color-scheme: dark;
+  --background: 222 47% 11%;
+  --foreground: 210 40% 96%;
+  --card: 222 40% 15%;
+  --card-foreground: 210 40% 96%;
+  --popover: 222 47% 11%;
+  --popover-foreground: 210 40% 96%;
+  --muted: 217 33% 18%;
+  --muted-foreground: 215 20% 70%;
+  --border: 217 33% 26%;
+  --input: 217 33% 26%;
+  --primary-soft: 217 60% 22%;
   --bs-primary-rgb: 96, 165, 250;
   --bs-link-color: hsl(var(--primary));
   --bs-link-hover-color: hsl(var(--primary-hover));
@@ -610,4 +621,29 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark .section-title,
+.dark .card-soft h2,
+.dark .card-soft h3,
+.dark .service-card h2,
+.dark .service-card h3 {
+  color: var(--dc-ink);
+}
+/* सरकारी सेवा, शेती सेवा, ऑनलाइन सेवा या कॅटेगरी हेडिंग्जसाठी */
+section h2,
+.container-rural h2,
+.services-section h2,
+[class*="category"] h2,
+[class*="heading"] {
+  color: #0f172a !important;
+}
+
+/* "सर्व पहा ->" लिंक स्पष्ट दिसण्यासाठी */
+section a[href*="services"],
+.container-rural a {
+  color: #175cd3 !important;
 }

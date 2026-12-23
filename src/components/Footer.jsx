@@ -44,7 +44,7 @@ export function Footer() {
       <div className="border-top border-secondary border-opacity-25">
         <div className="container py-3 d-flex flex-wrap justify-content-between gap-2 small text-white-50">
           <span>© {new Date().getFullYear()} {t("brand")}</span>
-          <span>{t("footer_made")}</span>
+          <span >Made By <b>Mahesh Nikas</b></span>
         </div>
       </div>
     </footer>
